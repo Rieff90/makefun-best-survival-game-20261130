@@ -1,0 +1,25 @@
+/* Cinderfen - a dark peat room with a brass-and-wood frame around the canvas. */
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #141210;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+}
+
+/* No outer chrome inside the capture: the page is the canvas, so a 1280x800 window is the game. */
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  background: #141210;
+  cursor: crosshair;
+}

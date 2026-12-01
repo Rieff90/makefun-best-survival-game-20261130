@@ -78,15 +78,17 @@ export function applyShotPreset(state, name) {
     spawnLootDrop(state.world, CAMP_X - 52, CAMP_Y + 122, 'berries', 2);
     spawnLootDrop(state.world, CAMP_X - 128, CAMP_Y + 196, 'flint', 2);
     state.popups.push({ x: CAMP_X - 150, y: CAMP_Y + 96, text: '+3 Ironpine', color: '#f1e3c4', life: 1 });
-    // Threats: two hounds beyond the wall, one already telegraphing its lunge, and a boar grazing up left.
-    const hound = beast(state, 'briarhound', CAMP_X + 430, CAMP_Y - 96);
+    // Threats: two hounds beyond the wall on open ground, one already telegraphing its lunge, and a boar grazing up left.
+    const hound = beast(state, 'briarhound', CAMP_X + 400, CAMP_Y - 60);
     hound.health = 36;
     hound.state = 'windup';
     hound.windupTimer = 9;
     hound.facing = -1;
-    beast(state, 'briarhound', CAMP_X + 470, CAMP_Y + 60).facing = -1;
+    beast(state, 'briarhound', CAMP_X + 440, CAMP_Y + 96).facing = -1;
     const boar = beast(state, 'tuskboar', CAMP_X - 300, CAMP_Y - 150);
     boar.facing = 1;
+    // Nothing wild may stand on the hounds or the wall: clear a second band to the east of the camp.
+    clearAround(CAMP_X + 430, CAMP_Y + 10, 230, 210);
     pinCamera(state, CAMP_X + 110, CAMP_Y - 40);
   } else if (name === 'night-siege') {
     clearAround(CAMP_X + 40, CAMP_Y + 40, 520, 420);

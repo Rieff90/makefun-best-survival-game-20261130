@@ -165,10 +165,11 @@ function drawVitals(ctx, state) {
   const player = state.player;
   const x = 18;
   const y = 16;
-  panel(ctx, x, y, 282, 104);
-  vitalsBar(ctx, x + 14, y + 14, 254, 'HEALTH', player.health, PALETTE.health);
-  vitalsBar(ctx, x + 14, y + 42, 254, 'HUNGER', player.hunger, PALETTE.hunger);
-  vitalsBar(ctx, x + 14, y + 70, 254, 'WARMTH', player.warmth, PALETTE.warmth);
+  // Three bars with room above and below each, so no label or number touches a panel edge.
+  panel(ctx, x, y, 282, 112);
+  vitalsBar(ctx, x + 14, y + 16, 254, 'HEALTH', player.health, PALETTE.health);
+  vitalsBar(ctx, x + 14, y + 45, 254, 'HUNGER', player.hunger, PALETTE.hunger);
+  vitalsBar(ctx, x + 14, y + 74, 254, 'WARMTH', player.warmth, PALETTE.warmth);
 }
 
 function drawAstrolabe(ctx, state) {
@@ -249,7 +250,8 @@ function drawMinimap(ctx, state) {
   const width = 148;
   const height = 108;
   const x = 18;
-  const y = 130;
+  // The minimap sits under the vitals panel, a hand's width below it.
+  const y = 140;
   panel(ctx, x, y, width, height);
   const innerX = x + 5;
   const innerY = y + 5;
